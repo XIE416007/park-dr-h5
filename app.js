@@ -617,9 +617,7 @@
     bubble.textContent = questionText;
     wrap.appendChild(bubble);
     chatStream.appendChild(wrap);
-    if (shouldScroll) {
-      scrollToBottom();
-    }
+    scrollToBottom();
   }
 
   function scrollToBottom() {
