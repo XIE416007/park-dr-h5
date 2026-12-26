@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>公园小博士 · 小山公园 & 凤凰山公园语音好伙伴</title>
+  <meta name="description" content="陪伴大班小朋友探索宁波北仑小山公园和凤凰山公园的免登录语音问答小伙伴，点开就能听见温柔童声讲故事。" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta property="og:title" content="公园小博士 · 语音问答好伙伴" />
+  <meta property="og:description" content="点开就能听见声音！陪大班小朋友聊北仑小山公园和凤凰山公园的成长故事。" />
+  <meta property="og:image" content="./assets/mascot.jpg" />
+  <link rel="icon" type="image/jpeg" href="./assets/mascot.jpg" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <div class="paper-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- 顶部极简功能栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">公园小博士</h1>
+          <p class="brand-sub">北仑小山公园 · 凤凰山公园</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-autoplay" class="icon-pill is-on" type="button" aria-label="自动朗读开关" title="自动朗读开关">
+          <span class="pill-icon" aria-hidden="true">🔊</span>
+          <span class="pill-text">自动读</span>
+        </button>
+        <button id="btn-speed" class="icon-pill" type="button" aria-label="语速切换" title="切换语速">
+          <span id="speed-label">正常</span>
+        </button>
+        <button id="btn-teacher" class="icon-pill icon-only" type="button" aria-label="老师查看提问记录" title="老师查看提问记录">
+          <span aria-hidden="true">📋</span>
+          <span id="log-badge" class="badge-dot" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 小博士头像与语音状态区 -->
+    <section class="hero-card" aria-label="公园小博士语音状态">
+      <button id="mascot-btn" class="mascot-wrap" type="button" aria-label="点我听公园小博士打招呼">
+        <span class="speak-ring ring-1" aria-hidden="true"></span>
+        <span class="speak-ring ring-2" aria-hidden="true"></span>
+        <img class="mascot-img" src="./assets/mascot.jpg" alt="戴绿色树叶帽和圆眼镜的猫头鹰公园小博士" />
+      </button>
+      <div class="hero-info">
+        <div class="status-row">
+          <div id="waveform" class="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span id="status-text" class="status-text">点问题或按钮，马上开口讲给你听</span>
+        </div>
+        <button id="btn-greet" class="greet-btn" type="button">
+          <span aria-hidden="true">▶</span> 听小博士打招呼
+        </button>
+      </div>
+    </section>
+
+    <!-- 公园主题筛选标签 -->
+    <nav class="park-tabs" aria-label="选择公园话题">
+      <button class="park-tab is-active" type="button" data-filter="featured">热门好玩</button>
+      <button class="park-tab" type="button" data-filter="xiaoshan">小山公园</button>
+      <button class="park-tab" type="button" data-filter="fenghuang">凤凰山公园</button>
+      <button class="park-tab" type="button" data-filter="both">比一比</button>
+    </nav>
+
+    <!-- 聊天与快捷问答主区域 -->
+    <main id="chat-stream" class="chat-stream" aria-live="polite">
+      <!-- 动态渲染：开场卡片 + 热门问题按钮 + 对话气泡 -->
+    </main>
+
+    <!-- 底部语音与输入坞 -->
+    <footer class="composer-dock">
+      <div id="mic-hint" class="mic-hint" hidden></div>
+      <div class="composer-row">
+        <button id="btn-mic" class="mic-btn" type="button" aria-label="语音提问">
+          <span class="mic-icon" aria-hidden="true">🎙️</span>
+          <span id="mic-label" class="mic-label">说话问</span>
+        </button>
+        <form id="chat-form" class="text-form" autocomplete="off">
+          <input
+            id="chat-input"
+            class="chat-input"
+            type="text"
+            enterkeyhint="send"
+            placeholder="也可以点这里打字或语音输入…"
+            aria-label="输入你想问公园小博士的问题"
+          />
+          <button id="btn-send" class="send-btn" type="submit" aria-label="发送问题">问它</button>
+        </form>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 全部问题抽屉 -->
+  <div id="all-sheet" class="sheet-backdrop" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="all-sheet-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="all-sheet-title">所有公园小秘密（点一下就会讲）</h2>
+        <button id="close-all-sheet" class="sheet-close" type="button" aria-label="关闭">关闭</button>
+      </div>
+      <div id="all-sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- 老师查看提问记录抽屉 -->
+  <div id="teacher-sheet" class="sheet-backdrop" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="teacher-sheet-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="teacher-sheet-title">老师观察记录本</h2>
+        <button id="close-teacher-sheet" class="sheet-close" type="button" aria-label="关闭">关闭</button>
+      </div>
+      <p class="teacher-note">记录仅保存在当前手机/浏览器本地，不会上传孩子姓名、住址或任何隐私信息。</p>
+      <div class="teacher-stats">
+        <span id="stat-total">共 0 次提问</span>
+        <span id="stat-parks">小山 0 · 凤凰山 0</span>
+      </div>
+      <div class="teacher-actions">
+        <button id="btn-export-csv" class="action-btn primary" type="button">导出记录表 CSV</button>
+        <button id="btn-clear-logs" class="action-btn subtle" type="button">清空本地记录</button>
+      </div>
+      <div id="teacher-log-list" class="log-list"></div>
+    </div>
+  </div>
+
+  <!-- 主音频播放器（真实神经中文童声 MP3，兼容微信 iOS / 安卓） -->
+  <audio id="dr-audio" preload="auto" playsinline webkit-playsinline></audio>
+
+  <script src="./data/kb_data.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
